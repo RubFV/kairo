@@ -1,0 +1,44 @@
+{{define "title"}}Unidades y Niveles — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <h1>Circuitos Eléctricos en Corriente Directa</h1>
+    <p class="muted">Elige cualquier unidad y nivel para estudiar la teoría y resolver sus 4 ejercicios.</p>
+</section>
+
+{{range .Units}}
+<section class="unit-section">
+    <h2 class="unit-title">Unidad {{.UnitNumber}}</h2>
+    <div class="levels-grid">
+        {{range .Levels}}
+        <article class="level-card {{if eq .Status "completed"}}is-completed{{end}}">
+            <div class="level-card-top">
+                <span class="level-number">Nivel {{.LevelNumber}}</span>
+                {{if eq .Status "completed"}}
+                    <span class="badge badge-success">Completado</span>
+                {{else}}
+                    <span class="badge badge-pending">Pendiente</span>
+                {{end}}
+            </div>
+
+            <h3>{{.Title}}</h3>
+
+            {{if or (gt .CorrectCount 0) (gt .WrongCount 0)}}
+            <div class="level-stats">
+                <span>Aciertos: <strong>{{.CorrectCount}}/4</strong></span>
+                <span>Errores: <strong>{{.WrongCount}}</strong></span>
+                <span>Puntos: <strong>{{.Score}}</strong></span>
+            </div>
+            {{else}}
+            <p class="muted small">Sin intentos registrados aún.</p>
+            {{end}}
+
+            <a href="/niveles/{{.Slug}}" class="btn btn-primary">
+                {{if eq .Status "completed"}}Repasar nivel{{else}}Entrar al nivel{{end}}
+            </a>
+        </article>
+        {{end}}
+    </div>
+</section>
+{{end}}
+{{end}}

@@ -1,0 +1,27 @@
+
+{{define "title"}}Crear cuenta — Kairo DC{{end}}
+
+{{define "content"}}
+<h1>Crear cuenta</h1>
+<p class="muted">Guarda tu avance y resultados por nivel.</p>
+
+<form action="/register" method="POST" class="stack-form">
+    <label>
+        Nombre de usuario
+        <input type="text" name="username" required autocomplete="username" placeholder="ruben_dc">
+    </label>
+    <label>
+        Correo electrónico
+        <input type="email" name="email" required autocomplete="email" placeholder="estudiante@uaa.mx">
+    </label>
+    <label>
+        Contraseña (mínimo 8 caracteres)
+        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+    </label>
+    <button type="submit" class="btn btn-primary">Registrarme</button>
+</form>
+
+<p class="auth-footer">
+    ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
+</p>
+{{end}}

@@ -1,0 +1,23 @@
+
+{{define "title"}}Iniciar sesión — Kairo DC{{end}}
+
+{{define "content"}}
+<h1>Iniciar sesión</h1>
+<p class="muted">Continúa con tu progreso en circuitos eléctricos.</p>
+
+<form action="/login" method="POST" class="stack-form">
+    <label>
+        Correo electrónico
+        <input type="email" name="email" required autocomplete="email" placeholder="estudiante@uaa.mx">
+    </label>
+    <label>
+        Contraseña
+        <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>
+
+<p class="auth-footer">
+    ¿No tienes cuenta? <a href="/register">Regístrate aquí</a>
+</p>
+{{end}}

@@ -1,0 +1,143 @@
+{{define "title"}}Nivel 4: Divisores de voltaje y corriente — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <a href="/niveles" class="muted small">← Volver a unidades y niveles</a>
+    <h1>Unidad 2 · Nivel 4: Divisores de voltaje y corriente</h1>
+    <p class="muted">Cálculo directo de voltajes en ramas serie y corrientes en ramas paralelo.</p>
+</section>
+
+<section class="theory-card">
+    <h2>1. Divisor de voltaje (circuito serie)</h2>
+    <p>En un circuito con resistencias en serie, la corriente es la misma para todos los elementos, mientras que el voltaje total suministrado (V<sub>T</sub>) se reparte de forma <strong>directamente proporcional</strong> a cada resistencia.</p>
+    <div class="formula-box">
+        Vx = (VT · Rx) / RT
+    </div>
+
+    <h2>2. Divisor de corriente (circuito paralelo)</h2>
+    <p>En un circuito con dos resistencias en paralelo, el voltaje es el mismo en ambas, mientras que la corriente total (I<sub>T</sub>) se reparte de forma <strong>inversamente proporcional</strong> a cada resistencia.</p>
+    <div class="formula-box">
+        I1 = (IT · R2) / (R1 + R2)<br>
+        I2 = (IT · R1) / (R1 + R2)
+    </div>
+
+    <h2>3. Ejemplos resueltos</h2>
+    <p><strong>Ejemplo 1 (Divisor de voltaje):</strong> Una fuente de <strong>80 V</strong> alimenta en serie a R<sub>1</sub> = 15 Ω, R<sub>2</sub> = 5 Ω y R<sub>3</sub> = 20 Ω.</p>
+    <div class="formula-box">
+        RT = 15 Ω + 5 Ω + 20 Ω = 40 Ω<br>
+        V1 = (80 V × 15 Ω) / 40 Ω = 30 V<br>
+        V2 = (80 V × 5 Ω)  / 40 Ω = 10 V<br>
+        V3 = (80 V × 20 Ω) / 40 Ω = 40 V
+    </div>
+
+    <p><strong>Ejemplo 2 (Divisor de corriente):</strong> Una corriente total de <strong>20 A</strong> se divide entre R<sub>1</sub> = 10 Ω y R<sub>2</sub> = 15 Ω en paralelo.</p>
+    <div class="formula-box">
+        I1 = (20 A × 15 Ω) / (10 Ω + 15 Ω) = 12 A<br>
+        I2 = (20 A × 10 Ω) / (10 Ω + 15 Ω) = 8 A
+    </div>
+</section>
+
+<section>
+    <h2>Ejercicios del Nivel 4</h2>
+
+    <!-- Ejercicio 1 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 1</h3>
+        <p>Calcule el valor de la corriente <strong>I<sub>2</sub></strong> que pasa por la resistencia <strong>R<sub>2</sub></strong>:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 300 120" width="300" height="120" aria-label="Divisor de corriente con IT=15A, R1=8 ohmios y R2=5 ohmios">
+                <line x1="30" y1="30" x2="220" y2="30" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="30" y1="100" x2="220" y2="100" stroke="#1e293b" stroke-width="2.5"/>
+                <!-- Flecha IT -->
+                <line x1="40" y1="18" x2="85" y2="18" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="88,18 79,14 79,22" fill="#ef4444"/>
+                <text x="62" y="13" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">15 A</text>
+                <!-- R1 -->
+                <line x1="125" y1="30" x2="125" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="125,42 125,46 118,50 132,58 118,66 132,74 118,82 125,86 125,90" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="125" y1="90" x2="125" y2="100" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="90" y="68" text-anchor="middle" font-size="12" font-weight="600">R1 = 8 Ω</text>
+                <!-- R2 -->
+                <line x1="220" y1="30" x2="220" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="220,42 220,46 213,50 227,58 213,66 227,74 213,82 220,86 220,90" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="220" y1="90" x2="220" y2="100" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="258" y="68" text-anchor="middle" font-size="12" font-weight="600">R2 = 5 Ω</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u2-n4-ex1/submit" hx-target="#feedback-u2-n4-ex1" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico (ej. 9.23)">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u2-n4-ex1"></div>
+    </article>
+
+    <!-- Ejercicio 2 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 2</h3>
+        <p>En un circuito serie con fuente <strong>V<sub>T</sub> = 10 V</strong> y resistencias <strong>R<sub>1</sub> = 40 Ω</strong>, <strong>R<sub>2</sub> = 3 Ω</strong>, <strong>R<sub>3</sub> = 7 Ω</strong> y <strong>R<sub>4</sub> = 10 Ω</strong>, calcule el voltaje en la resistencia <strong>R<sub>4</sub></strong>:</p>
+        <form hx-post="/ejercicios/u2-n4-ex2/submit" hx-target="#feedback-u2-n4-ex2" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u2-n4-ex2"></div>
+    </article>
+
+    <!-- Ejercicio 3 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 3</h3>
+        <p>En un circuito serie con fuente <strong>V<sub>T</sub> = 1000 V</strong> y dos resistencias <strong>R<sub>1</sub> = 1700 Ω</strong> y <strong>R<sub>2</sub> = 2000 Ω</strong>, calcule el voltaje en <strong>R<sub>1</sub></strong>:</p>
+        <form hx-post="/ejercicios/u2-n4-ex3/submit" hx-target="#feedback-u2-n4-ex3" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u2-n4-ex3"></div>
+    </article>
+
+    <!-- Ejercicio 4 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 4</h3>
+        <p>Una corriente total de <strong>I<sub>T</sub> = 50000 A</strong> entra a dos resistencias en paralelo: <strong>R<sub>1</sub> = 1500 Ω</strong> y <strong>R<sub>2</sub> = 900 Ω</strong>. Calcule la corriente <strong>I<sub>1</sub></strong> que pasa por <strong>R<sub>1</sub></strong>:</p>
+        <form hx-post="/ejercicios/u2-n4-ex4/submit" hx-target="#feedback-u2-n4-ex4" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u2-n4-ex4"></div>
+    </article>
+</section>
+{{end}}

@@ -1,0 +1,33 @@
+{{define "content"}}
+<div class="feedback {{if .IsCorrect}}feedback-ok{{else}}feedback-err{{end}}">
+    {{if .IsCorrect}}
+        <p class="feedback-title">✅ ¡Respuesta correcta! {{if gt .PointsEarned 0}}(+{{.PointsEarned}} pts){{end}}</p>
+        <div class="procedure-box">
+            <strong>Procedimiento:</strong>
+            <p>{{.Procedure}}</p>
+        </div>
+    {{else}}
+        <p class="feedback-title">❌ Respuesta incorrecta</p>
+        {{if .UnitMismatch}}
+            <p class="unit-warn">El valor numérico es correcto, pero <strong>revisa la unidad</strong> (V, A, Ω, W).</p>
+        {{end}}
+        <div class="hint-box">
+            <strong>Pista:</strong>
+            <p>{{.Hint}}</p>
+        </div>
+        <p class="muted small">Puedes corregir tu respuesta e intentarlo de nuevo.</p>
+    {{end}}
+
+    {{if and .LevelSummary .LevelSummary.IsCompleted}}
+    <div class="level-summary-card">
+        <h4>🎉 ¡Nivel completado!</h4>
+        <div class="summary-metrics">
+            <div><span>Aciertos</span><strong>{{.LevelSummary.CorrectCount}} / {{.LevelSummary.TotalExercises}}</strong></div>
+            <div><span>Errores</span><strong>{{.LevelSummary.WrongCount}}</strong></div>
+            <div><span>Puntuación</span><strong>{{.LevelSummary.Score}} pts</strong></div>
+        </div>
+        <a href="/niveles" class="btn btn-secondary">Volver a unidades y niveles</a>
+    </div>
+    {{end}}
+</div>
+{{end}}

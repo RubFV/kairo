@@ -1,0 +1,186 @@
+{{define "title"}}Nivel 5: Leyes de Kirchhoff — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <a href="/niveles" class="muted small">← Volver a unidades y niveles</a>
+    <h1>Unidad 3 · Nivel 5: Leyes de Kirchhoff</h1>
+    <p class="muted">Aplicación de la Ley de Voltaje (LVK) y la Ley de Corriente (LCK) en mallas y nodos.</p>
+</section>
+
+<section class="theory-card">
+    <h2>1. Ley de Voltaje de Kirchhoff (LVK)</h2>
+    <p>La suma algebraica de los voltajes en cualquier trayectoria cerrada (malla) debe ser igual a <strong>0 V</strong>. Se basa en el principio de <strong>conservación de la energía</strong>.</p>
+    <div class="formula-box">
+        ΣV = 0 V
+    </div>
+
+    <p><strong>Ejemplo resuelto (LVK):</strong> En una malla con una fuente de <strong>50 V</strong> y tres resistencias con caídas de <strong>10 V</strong>, <strong>35 V</strong> y <strong>5 V</strong>:</p>
+    <div class="formula-box">
+        ΣV = −50 V + 10 V + 35 V + 5 V = 0 V
+    </div>
+
+    <h2>2. Ley de Corriente de Kirchhoff (LCK)</h2>
+    <p>La suma de las corrientes que <strong>entran</strong> en un nodo debe ser igual a la suma de las corrientes que <strong>salen</strong> de él. Un <strong>nodo</strong> es un punto de conexión donde se unen dos o más elementos.</p>
+    <div class="formula-box">
+        ΣI_in = ΣI_out
+    </div>
+
+    <p><strong>Ejemplo resuelto (LCK):</strong> En un nodo al que entran <strong>1 A</strong> y <strong>4 A</strong>, y del cual salen <strong>2 A</strong> y <strong>3 A</strong>:</p>
+    <div class="formula-box">
+        ΣI_in = ΣI_out  →  1 A + 4 A = 2 A + 3 A  →  5 A = 5 A
+    </div>
+</section>
+
+<section>
+    <h2>Ejercicios del Nivel 5</h2>
+
+    <!-- Ejercicio 1 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 1</h3>
+        <p>Teniendo en cuenta la Ley de Corriente de Kirchhoff, ¿cuál es la corriente en <strong>R<sub>2</sub></strong> y hacia dónde fluye?</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 320 130" width="320" height="130" aria-label="Circuito LCK con 105A bajando por R1 y 50A subiendo por R3">
+                <!-- Nodos superior e inferior -->
+                <line x1="60" y1="25" x2="260" y2="25" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="60" y1="105" x2="260" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+                <!-- R1 -->
+                <line x1="60" y1="25" x2="60" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="60,40 60,44 53,48 67,56 53,64 67,72 53,80 60,84 60,88" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="60" y1="88" x2="60" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="82" y="68" font-size="12" font-weight="600">R1</text>
+                <!-- Flecha 105A abajo -->
+                <line x1="38" y1="42" x2="38" y2="82" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="38,87 33,78 43,78" fill="#ef4444"/>
+                <text x="18" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">105 A</text>
+
+                <!-- R2 -->
+                <line x1="160" y1="25" x2="160" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="160,40 160,44 153,48 167,56 153,64 167,72 153,80 160,84 160,88" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="160" y1="88" x2="160" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="182" y="68" font-size="12" font-weight="600">R2</text>
+                <text x="140" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">?</text>
+
+                <!-- R3 -->
+                <line x1="260" y1="25" x2="260" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="260,40 260,44 253,48 267,56 253,64 267,72 253,80 260,84 260,88" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="260" y1="88" x2="260" y2="105" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="236" y="68" font-size="12" font-weight="600">R3</text>
+                <!-- Flecha 50A arriba -->
+                <line x1="282" y1="85" x2="282" y2="45" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="282,40 277,49 287,49" fill="#ef4444"/>
+                <text x="303" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">50 A</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u3-n5-ex1/submit" hx-target="#feedback-u3-n5-ex1" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) 55 A, hacia abajo</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) 55 A, hacia arriba</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) 155 A, hacia arriba</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) 155 A, hacia abajo</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n5-ex1"></div>
+    </article>
+
+    <!-- Ejercicio 2 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 2</h3>
+        <p>Teniendo en cuenta la Ley de Voltaje de Kirchhoff, en una malla con fuente <strong>V<sub>T</sub> = 1500 V</strong> y caídas de tensión de <strong>100 V</strong> (R<sub>2</sub>), <strong>80 V</strong> (R<sub>3</sub>), <strong>295 V</strong> (R<sub>4</sub>) y <strong>350 V</strong> (R<sub>5</sub>), ¿cuál es el voltaje en <strong>R<sub>1</sub></strong>?</p>
+        <form hx-post="/ejercicios/u3-n5-ex2/submit" hx-target="#feedback-u3-n5-ex2" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) 875 A</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) 1200 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) 800 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) 675 V</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n5-ex2"></div>
+    </article>
+
+    <!-- Ejercicio 3 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 3</h3>
+        <p>Calcule la corriente <strong>I<sub>3</sub></strong> en <strong>R<sub>3</sub></strong>, tomando en cuenta que entra al <strong>Nodo 1</strong>:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 280 140" width="280" height="140" aria-label="Nodo 1 con 510A entrando, I3 entrando y 2800A saliendo">
+                <!-- Rama vertical -->
+                <line x1="160" y1="15" x2="160" y2="125" stroke="#1e293b" stroke-width="2.5"/>
+                <!-- Rama izquierda (R3) -->
+                <line x1="40" y1="70" x2="80" y2="70" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="80,70 84,70 88,63 96,77 104,63 112,77 120,63 124,70 128,70" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="128" y1="70" x2="160" y2="70" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="104" y="92" text-anchor="middle" font-size="12" font-weight="600">R3</text>
+                <!-- Flecha I3 -->
+                <line x1="88" y1="54" x2="124" y2="54" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="129,54 120,50 120,58" fill="#ef4444"/>
+                <text x="106" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">I3 = ?</text>
+
+                <!-- Nodo 1 -->
+                <circle cx="160" cy="70" r="5" fill="#2563eb"/>
+                <text x="195" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Nodo 1</text>
+
+                <!-- Corriente superior 510A entrando -->
+                <line x1="176" y1="22" x2="176" y2="50" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="176,55 171,46 181,46" fill="#ef4444"/>
+                <text x="208" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">510 A</text>
+
+                <!-- Corriente inferior 2800A saliendo -->
+                <line x1="176" y1="88" x2="176" y2="116" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="176,121 171,112 181,112" fill="#ef4444"/>
+                <text x="212" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">2800 A</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u3-n5-ex3/submit" hx-target="#feedback-u3-n5-ex3" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n5-ex3"></div>
+    </article>
+
+    <!-- Ejercicio 4 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 4</h3>
+        <p>¿Cuál es el valor del voltaje <strong>V<sub>T</sub></strong> que proporciona la fuente en la siguiente malla cerrada?</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 280 140" width="280" height="140" aria-label="Malla triangular con fuente VT y caídas de 50V, 90V y 60V">
+                <!-- Malla triangular -->
+                <polygon points="75,25 225,70 75,115" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <!-- Fuente VT -->
+                <circle cx="75" cy="58" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="75" y="54" text-anchor="middle" font-size="12" font-weight="700">+</text>
+                <text x="75" y="68" text-anchor="middle" font-size="14" font-weight="700">−</text>
+                <text x="42" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">VT</text>
+                <!-- Etiquetas de caídas -->
+                <text x="165" y="38" text-anchor="middle" font-size="13" font-weight="600">50 V</text>
+                <text x="165" y="108" text-anchor="middle" font-size="13" font-weight="600">90 V</text>
+                <text x="45" y="100" text-anchor="middle" font-size="13" font-weight="600">60 V</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u3-n5-ex4/submit" hx-target="#feedback-u3-n5-ex4" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n5-ex4"></div>
+    </article>
+</section>
+{{end}}

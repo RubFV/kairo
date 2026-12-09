@@ -1,0 +1,130 @@
+{{define "title"}}Nivel 1: Voltaje, corriente y resistencia — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <a href="/niveles" class="muted small">← Volver a unidades y niveles</a>
+    <h1>Unidad 1 · Nivel 1: Voltaje, corriente y resistencia</h1>
+    <p class="muted">Magnitudes eléctricas fundamentales y prefijos métricos en corriente directa.</p>
+</section>
+
+<section class="theory-card">
+    <h2>1. Conceptos fundamentales</h2>
+    <p>Todo circuito eléctrico en corriente directa (DC) se describe mediante tres magnitudes básicas:</p>
+    <ul>
+        <li><strong>Voltaje (V):</strong> Es la diferencia de potencial eléctrico o "empuje" que mueve las cargas a través del circuito. Su unidad es el <strong>Voltio (V)</strong>.</li>
+        <li><strong>Corriente (I):</strong> Es el flujo de carga eléctrica que circula por un conductor en un tiempo determinado. Su unidad es el <strong>Amperio (A)</strong>.</li>
+        <li><strong>Resistencia (R):</strong> Es la oposición que presenta un material al paso de la corriente eléctrica. Su unidad es el <strong>Ohmio (Ω)</strong>.</li>
+    </ul>
+
+    <div class="diagram-box">
+        <svg viewBox="0 0 360 150" width="360" height="150" aria-label="Circuito eléctrico básico">
+            <!-- Cables -->
+            <rect x="60" y="30" width="240" height="90" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- Fuente de voltaje -->
+            <circle cx="60" cy="75" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="60" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">+</text>
+            <text x="60" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">−</text>
+            <text x="22" y="80" text-anchor="middle" font-size="14" font-weight="600" fill="#2563eb">V</text>
+            <!-- Resistencia (zigzag) -->
+            <rect x="292" y="45" width="16" height="60" fill="#ffffff"/>
+            <polyline points="300,45 300,50 292,55 308,65 292,75 308,85 292,95 300,100 300,105"
+                      fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="328" y="80" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">R</text>
+            <!-- Flecha de corriente -->
+            <line x1="145" y1="20" x2="215" y2="20" stroke="#ef4444" stroke-width="2.5"/>
+            <polygon points="215,20 205,15 205,25" fill="#ef4444"/>
+            <text x="180" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#ef4444">Corriente (I)</text>
+        </svg>
+    </div>
+
+    <h2>2. Prefijos métricos más usados</h2>
+    <div class="formula-box">
+        1 kΩ (kiloohmio) = 1,000 Ω = 10³ Ω<br>
+        1 mA (miliamperio) = 0.001 A = 10⁻³ A<br>
+        1 mV (milivoltio) = 0.001 V = 10⁻³ V
+    </div>
+
+    <h2>3. Ejemplo resuelto</h2>
+    <p><strong>Problema:</strong> Una resistencia tiene un valor de <code>4.7 kΩ</code> y por ella circulan <code>250 mA</code>. Expresa ambos valores en sus unidades base (Ω y A).</p>
+    <div class="formula-box">
+        R = 4.7 kΩ × 1000 = 4700 Ω<br>
+        I = 250 mA ÷ 1000 = 0.25 A
+    </div>
+</section>
+
+<section>
+    <h2>Ejercicios del Nivel 1</h2>
+
+    <!-- Ejercicio 1 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 1</h3>
+        <p>¿Cuál es la unidad de medida en el Sistema Internacional para el voltaje (diferencia de potencial)?</p>
+        <form hx-post="/ejercicios/u1-n1-ex1/submit" hx-target="#feedback-u1-n1-ex1" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) Amperio (A)</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) Voltio (V)</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) Ohmio (Ω)</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) Vatio (W)</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n1-ex1"></div>
+    </article>
+
+    <!-- Ejercicio 2 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 2</h3>
+        <p>¿Qué magnitud eléctrica representa el flujo de carga a través de un conductor por unidad de tiempo?</p>
+        <form hx-post="/ejercicios/u1-n1-ex2/submit" hx-target="#feedback-u1-n1-ex2" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) Corriente eléctrica</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) Resistencia eléctrica</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) Potencia eléctrica</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) Diferencia de potencial</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n1-ex2"></div>
+    </article>
+
+    <!-- Ejercicio 3 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 3</h3>
+        <p>Convierte una resistencia de <strong>2.2 kΩ</strong> a ohmios (Ω).</p>
+        <form hx-post="/ejercicios/u1-n1-ex3/submit" hx-target="#feedback-u1-n1-ex3" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n1-ex3"></div>
+    </article>
+
+    <!-- Ejercicio 4 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 4</h3>
+        <p>Convierte una corriente de <strong>500 mA</strong> a amperios (A).</p>
+        <form hx-post="/ejercicios/u1-n1-ex4/submit" hx-target="#feedback-u1-n1-ex4" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n1-ex4"></div>
+    </article>
+</section>
+{{end}}

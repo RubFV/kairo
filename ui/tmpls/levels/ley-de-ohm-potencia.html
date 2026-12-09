@@ -1,0 +1,145 @@
+{{define "title"}}Nivel 2: Ley de Ohm y potencia — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <a href="/niveles" class="muted small">← Volver a unidades y niveles</a>
+    <h1>Unidad 1 · Nivel 2: Ley de Ohm y potencia</h1>
+    <p class="muted">Relación entre voltaje, corriente, resistencia y potencia disipada en un circuito cerrado.</p>
+</section>
+
+<section class="theory-card">
+    <h2>1. Ley de Ohm y potencia eléctrica</h2>
+    <p>La <strong>Ley de Ohm</strong> establece que la corriente que circula por una resistencia es directamente proporcional al voltaje aplicado e inversamente proporcional a su valor resistivo. Por otro lado, la <strong>potencia eléctrica (P)</strong> mide la rapidez con la que se entrega o disipa energía en un elemento, y se expresa en <strong>Vatios (W)</strong>.</p>
+
+    <h2>2. Fórmulas necesarias</h2>
+    <div class="formula-box">
+        Voltaje:     V = I · R<br>
+        Corriente:   I = V / R<br>
+        Resistencia: R = V / I<br>
+        Potencia:    P = V · I = I² · R = V² / R
+    </div>
+
+    <h2>3. Ejemplo resuelto</h2>
+    <p><strong>Problema:</strong> Un circuito cerrado tiene una fuente de <strong>24 V</strong> conectada a una resistencia de <strong>6 Ω</strong>. Calcula la corriente y la potencia disipada por la resistencia.</p>
+    <div class="formula-box">
+        1) Corriente: I = V / R = 24 V / 6 Ω = 4 A<br>
+        2) Potencia:  P = V · I = 24 V × 4 A = 96 W
+    </div>
+</section>
+
+<section>
+    <h2>Ejercicios del Nivel 2</h2>
+
+    <!-- Ejercicio 1 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 1</h3>
+        <p>Calcule el valor de la corriente en el siguiente circuito:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 280 130" width="280" height="130" aria-label="Circuito con fuente de 12V y resistencia de 8 ohmios">
+                <rect x="65" y="25" width="150" height="80" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="65" cy="65" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="65" y="60" text-anchor="middle" font-size="13" font-weight="700">+</text>
+                <text x="65" y="76" text-anchor="middle" font-size="15" font-weight="700">−</text>
+                <text x="26" y="70" text-anchor="middle" font-size="13" font-weight="600">12 V</text>
+                <rect x="207" y="38" width="16" height="54" fill="#ffffff"/>
+                <polyline points="215,38 215,43 208,48 222,56 208,65 222,74 208,82 215,87 215,92"
+                          fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="245" y="70" text-anchor="middle" font-size="13" font-weight="600">8 Ω</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u1-n2-ex1/submit" hx-target="#feedback-u1-n2-ex1" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) 96 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) 1.5 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) 1.5 A</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) 30 Ω</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n2-ex1"></div>
+    </article>
+
+    <!-- Ejercicio 2 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 2</h3>
+        <p>Calcule el valor del voltaje en el siguiente circuito:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 280 130" width="280" height="130" aria-label="Circuito con fuente de corriente de 10A y resistencia de 3 ohmios">
+                <rect x="65" y="25" width="150" height="80" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="65" cy="65" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="65" y1="77" x2="65" y2="54" stroke="#1e293b" stroke-width="2.2"/>
+                <polygon points="65,50 60,58 70,58" fill="#1e293b"/>
+                <text x="26" y="70" text-anchor="middle" font-size="13" font-weight="600">10 A</text>
+                <rect x="207" y="38" width="16" height="54" fill="#ffffff"/>
+                <polyline points="215,38 215,43 208,48 222,56 208,65 222,74 208,82 215,87 215,92"
+                          fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="245" y="70" text-anchor="middle" font-size="13" font-weight="600">3 Ω</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u1-n2-ex2/submit" hx-target="#feedback-u1-n2-ex2" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) 30 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) 10 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) 3.3 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) 5 A</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n2-ex2"></div>
+    </article>
+
+    <!-- Ejercicio 3 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 3</h3>
+        <p>Calcule el valor que debe tener la resistencia <strong>R</strong> en el siguiente circuito:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 280 130" width="280" height="130" aria-label="Circuito con fuente de 96V, corriente de 4A y resistencia R">
+                <rect x="65" y="25" width="150" height="80" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="65" cy="65" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="65" y="60" text-anchor="middle" font-size="13" font-weight="700">+</text>
+                <text x="65" y="76" text-anchor="middle" font-size="15" font-weight="700">−</text>
+                <text x="26" y="70" text-anchor="middle" font-size="13" font-weight="600">96 V</text>
+                <!-- Corriente 4A -->
+                <line x1="110" y1="16" x2="165" y2="16" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="168,16 159,12 159,20" fill="#ef4444"/>
+                <text x="138" y="11" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">4 A</text>
+                <!-- Resistencia -->
+                <rect x="207" y="38" width="16" height="54" fill="#ffffff"/>
+                <polyline points="215,38 215,43 208,48 222,56 208,65 222,74 208,82 215,87 215,92"
+                          fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="242" y="70" text-anchor="middle" font-size="13" font-weight="600">R</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u1-n2-ex3/submit" hx-target="#feedback-u1-n2-ex3" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) 38 Ω</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) 384 Ω</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) 4 Ω</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) 24 Ω</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n2-ex3"></div>
+    </article>
+
+    <!-- Ejercicio 4 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 4</h3>
+        <p>Un circuito de trayectoria cerrada está conformado por una fuente de voltaje de <strong>45 V</strong> unida a una resistencia de <strong>10 Ω</strong>. ¿Cuánta <strong>potencia</strong> disipa la resistencia?</p>
+        <form hx-post="/ejercicios/u1-n2-ex4/submit" hx-target="#feedback-u1-n2-ex4" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u1-n2-ex4"></div>
+    </article>
+</section>
+{{end}}

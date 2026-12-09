@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{block "title" .}}Kairo — Circuitos Eléctricos DC{{end}}</title>
+    <link rel="stylesheet" href="/static/css/base.css">
+    <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="/niveles" class="brand">⚡ Kairo DC</a>
+            <nav class="nav-links">
+                <a href="/niveles">Unidades y Niveles</a>
+                <form action="/logout" method="POST" class="inline-form">
+                    <button type="submit" class="btn-link">Cerrar sesión</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        {{block "content" .}}{{end}}
+    </main>
+</body>
+</html>

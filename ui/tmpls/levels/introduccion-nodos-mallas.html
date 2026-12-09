@@ -1,0 +1,175 @@
+{{define "title"}}Nivel 6: Introducción a nodos y mallas — Kairo DC{{end}}
+
+{{define "content"}}
+<section class="page-header">
+    <a href="/niveles" class="muted small">← Volver a unidades y niveles</a>
+    <h1>Unidad 3 · Nivel 6: Introducción a nodos y mallas</h1>
+    <p class="muted">Identificación de nodos, elección del nodo de referencia (tierra) y planteamiento de ecuaciones nodales con LCK.</p>
+</section>
+
+<section class="theory-card">
+    <h2>1. ¿Qué es un nodo y cómo funciona el análisis de nodos?</h2>
+    <p>Un <strong>nodo</strong> es un punto donde se unen dos o más elementos del circuito (resistencias, fuentes, etc.). El <strong>análisis de nodos</strong> calcula el voltaje de cada nodo con ayuda de la Ley de Corriente de Kirchhoff (LCK):</p>
+    <ol>
+        <li>Elegir un nodo para que actúe como <strong>referencia o tierra (0 V)</strong>.</li>
+        <li>Nombrar los nodos restantes (<strong>V<sub>1</sub>, V<sub>2</sub>, ..., V<sub>n</sub></strong>).</li>
+        <li>Aplicar LCK en cada nodo expresando cada corriente con la Ley de Ohm.</li>
+    </ol>
+
+    <h2>2. Fórmulas necesarias</h2>
+    <div class="formula-box">
+        Corriente entre dos nodos:  I = (V_inicio − V_destino) / R<br>
+        Balance en cada nodo:       ΣI_in = ΣI_out
+    </div>
+
+    <h2>3. Ejemplo resuelto</h2>
+    <p><strong>Problema:</strong> En el siguiente circuito, una fuente <strong>V<sub>T</sub></strong> se conecta entre tierra y el nodo <strong>V<sub>1</sub></strong>. Identifica el valor de V<sub>1</sub> y plantea la ecuación de LCK en el nodo <strong>V<sub>2</sub></strong>.</p>
+    <div class="diagram-box">
+        <svg viewBox="0 0 380 155" width="380" height="155" aria-label="Circuito de análisis nodal con V1, V2, V3 y tierra">
+            <!-- Rama inferior (tierra) -->
+            <line x1="60" y1="120" x2="330" y2="120" stroke="#1e293b" stroke-width="2.5"/>
+            <!-- Símbolo de tierra -->
+            <line x1="195" y1="120" x2="195" y2="132" stroke="#1e293b" stroke-width="2"/>
+            <line x1="183" y1="132" x2="207" y2="132" stroke="#1e293b" stroke-width="2"/>
+            <line x1="187" y1="137" x2="203" y2="137" stroke="#1e293b" stroke-width="2"/>
+            <line x1="191" y1="142" x2="199" y2="142" stroke="#1e293b" stroke-width="2"/>
+            <text x="225" y="138" font-size="11" font-weight="600">0 V</text>
+
+            <!-- Fuente VT -->
+            <line x1="60" y1="35" x2="60" y2="120" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="60" cy="78" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="60" y="74" text-anchor="middle" font-size="12" font-weight="700">+</text>
+            <text x="60" y="88" text-anchor="middle" font-size="14" font-weight="700">−</text>
+            <text x="28" y="82" text-anchor="middle" font-size="12" font-weight="600">VT</text>
+
+            <!-- R1 entre V1 y V2 -->
+            <line x1="60" y1="35" x2="100" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="100,35 104,35 108,28 116,42 124,28 132,42 140,28 144,35 148,35" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="148" y1="35" x2="195" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="124" y="21" text-anchor="middle" font-size="12" font-weight="600">R1</text>
+
+            <!-- R2 entre V2 y V3 -->
+            <line x1="195" y1="35" x2="235" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="235,35 239,35 243,28 251,42 259,28 267,42 275,28 279,35 283,35" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="283" y1="35" x2="330" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="259" y="21" text-anchor="middle" font-size="12" font-weight="600">R2</text>
+
+            <!-- R3 vertical en V2 -->
+            <line x1="195" y1="35" x2="195" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="195,55 195,59 188,63 202,71 188,79 202,87 188,95 195,99 195,103" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="195" y1="103" x2="195" y2="120" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="174" y="82" text-anchor="middle" font-size="12" font-weight="600">R3</text>
+
+            <!-- R4 vertical en V3 -->
+            <line x1="330" y1="35" x2="330" y2="55" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="330,55 330,59 323,63 337,71 323,79 337,87 323,95 330,99 330,103" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="330" y1="103" x2="330" y2="120" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="352" y="82" text-anchor="middle" font-size="12" font-weight="600">R4</text>
+
+            <!-- Nodos V1, V2, V3 -->
+            <circle cx="60" cy="35" r="4.5" fill="#2563eb"/>
+            <text x="60" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">V1</text>
+            <circle cx="195" cy="35" r="4.5" fill="#2563eb"/>
+            <text x="195" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">V2</text>
+            <circle cx="330" cy="35" r="4.5" fill="#2563eb"/>
+            <text x="330" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">V3</text>
+        </svg>
+    </div>
+    <div class="formula-box">
+        Para V1: Como va directo a la fuente conectada a tierra → V1 = VT<br>
+        Para V2 (LCK): (V1 − V2)/R1 = (V2 − V3)/R2 + (V2 − 0)/R3
+    </div>
+</section>
+
+<section>
+    <h2>Ejercicios del Nivel 6</h2>
+
+    <!-- Ejercicio 1 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 1</h3>
+        <p>¿Cuál es el <strong>primer paso</strong> que se debe realizar al aplicar la técnica de análisis de nodos en un circuito?</p>
+        <form hx-post="/ejercicios/u3-n6-ex1/submit" hx-target="#feedback-u3-n6-ex1" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) Elegir un nodo de referencia (tierra) con voltaje de 0 V</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) Sumar todas las resistencias como si estuvieran en serie</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) Calcular la potencia total del circuito</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) Eliminar todas las fuentes de voltaje</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n6-ex1"></div>
+    </article>
+
+    <!-- Ejercicio 2 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 2</h3>
+        <p>¿En qué ley fundamental se apoya el análisis de nodos para plantear las ecuaciones de cada nodo?</p>
+        <form hx-post="/ejercicios/u3-n6-ex2/submit" hx-target="#feedback-u3-n6-ex2" hx-swap="innerHTML">
+            <div class="options-list">
+                <label class="option-item"><input type="radio" name="answer" value="a" required> a) Ley de Faraday</label>
+                <label class="option-item"><input type="radio" name="answer" value="b"> b) Ley de Voltaje de Kirchhoff (LVK)</label>
+                <label class="option-item"><input type="radio" name="answer" value="c"> c) Ley de Corriente de Kirchhoff (LCK)</label>
+                <label class="option-item"><input type="radio" name="answer" value="d"> d) Ley de Coulomb</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n6-ex2"></div>
+    </article>
+
+    <!-- Ejercicio 3 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 3</h3>
+        <p>En un circuito nodal, el nodo <strong>V<sub>1</sub></strong> está conectado directamente al terminal positivo de una fuente de voltaje de <strong>12 V</strong> cuyo terminal negativo está en tierra (0 V). ¿Cuál es el voltaje del nodo <strong>V<sub>1</sub></strong>?</p>
+        <form hx-post="/ejercicios/u3-n6-ex3/submit" hx-target="#feedback-u3-n6-ex3" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n6-ex3"></div>
+    </article>
+
+    <!-- Ejercicio 4 -->
+    <article class="exercise-card">
+        <h3>Ejercicio 4</h3>
+        <p>Entre el nodo <strong>V<sub>A</sub> = 10 V</strong> y el nodo <strong>V<sub>B</sub> = 4 V</strong> hay conectada una resistencia de <strong>R = 3 Ω</strong>. Calcula la corriente que fluye de V<sub>A</sub> hacia V<sub>B</sub>:</p>
+        <div class="diagram-box">
+            <svg viewBox="0 0 300 75" width="300" height="75" aria-label="Rama entre nodo VA de 10V y nodo VB de 4V con resistencia de 3 ohmios">
+                <line x1="45" y1="42" x2="110" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+                <polyline points="110,42 115,42 120,34 128,50 136,34 144,50 152,34 157,42 162,42" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="162" y1="42" x2="255" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+                <circle cx="45" cy="42" r="5" fill="#2563eb"/>
+                <circle cx="255" cy="42" r="5" fill="#2563eb"/>
+                <text x="45" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">VA = 10 V</text>
+                <text x="255" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">VB = 4 V</text>
+                <text x="136" y="66" text-anchor="middle" font-size="12" font-weight="600">R = 3 Ω</text>
+                <!-- Flecha I -->
+                <line x1="185" y1="28" x2="220" y2="28" stroke="#ef4444" stroke-width="2.2"/>
+                <polygon points="225,28 216,24 216,32" fill="#ef4444"/>
+                <text x="202" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">I = ?</text>
+            </svg>
+        </div>
+        <form hx-post="/ejercicios/u3-n6-ex4/submit" hx-target="#feedback-u3-n6-ex4" hx-swap="innerHTML">
+            <div class="numeric-row">
+                <input type="text" name="answer" inputmode="decimal" required placeholder="Valor numérico">
+                <select name="unit" required>
+                    <option value="">Unidad</option>
+                    <option value="V">V</option>
+                    <option value="A">A</option>
+                    <option value="ohm">Ω</option>
+                    <option value="W">W</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Comprobar respuesta</button>
+        </form>
+        <div id="feedback-u3-n6-ex4"></div>
+    </article>
+</section>
+{{end}}
