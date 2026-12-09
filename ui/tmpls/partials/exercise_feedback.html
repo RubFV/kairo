@@ -18,7 +18,7 @@
         <p class="muted small">Puedes corregir tu respuesta e intentarlo de nuevo.</p>
     {{end}}
 
-    {{if and .LevelSummary .LevelSummary.IsCompleted}}
+    {{if and .IsCorrect .LevelSummary .LevelSummary.IsCompleted}}
     <div class="level-summary-card">
         <h4>🎉 ¡Nivel completado!</h4>
         <div class="summary-metrics">
